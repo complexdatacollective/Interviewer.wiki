@@ -4,3 +4,4 @@ This page is meant to function as a set of general principles for the code that 
 
 1. **Code should be self-documenting, and as far as-is possible, self-explanatory.**
 2. **Components should gracefully handle invalid/incorrect properties.** Incorrect properties should not cause a component (or the app) to fail.
+3. **No speculative implementation.**
