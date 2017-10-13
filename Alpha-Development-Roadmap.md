@@ -5,14 +5,17 @@
 - Sociogram interface (https://github.com/codaco/NetworkCanvas/issues/126)
 - Menu system (https://github.com/codaco/NetworkCanvas/issues/151)
 - Ability to auto-update the app (https://github.com/codaco/NetworkCanvas/issues/152)
+- File export
 
 # R2
 - Roster interface (https://github.com/codaco/NetworkCanvas/issues/127)
-- File export
+- Ordinal bin interface (https://github.com/codaco/NetworkCanvas/issues/155)
+- Vertical interview navigation
+- Revised animation system
 
 # R3
-- Ordinal bin interface (https://github.com/codaco/NetworkCanvas/issues/155)
 - Categorical bin interface (https://github.com/codaco/NetworkCanvas/issues/156)
+- New menu system
 
 # R4
 - Map interface (https://github.com/codaco/NetworkCanvas/issues/157)
