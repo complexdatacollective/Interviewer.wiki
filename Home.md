@@ -3,16 +3,17 @@ Welcome to the NetworkCanvas wiki!
 # Quick Links:
 
 ## About the project
- - Project website
- - Contribution guide
- - Development roadmap
+ - [Project website](http://networkcanvas.com)
+ - [[Contribution Guide|Contribution Guide]]
+ - [[Development Roadmap|Development Roadmap]]
 
-## Interfaces (including APIs)
- - Name Generator
- - Sociogram
- - Ordinal Bin
- - Categorical Bin
- - Map
- - Narrative
- - Ego Form
- - Per-alter Form
+## Interfaces APIs
+ - [[General Interface API|General Interface API]]
+ - [[Name Generator|Name Generator]]
+ - [[Sociogram|Sociogram]]
+ - [[Ordinal Bin|Ordinal Bin]]
+ - [[Categorical Bin|Categorical Bin]]
+ - [[Map|Map]]
+ - [[Narrative Interface|Narrative Interface]]
+ - [[Ego Form|Ego Form]]
+ - [[Per-alter Form|Per-alter Form]]
