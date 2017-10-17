@@ -33,7 +33,7 @@ Network Canvas is the survey app itself. It is cross platform (running on deskto
 Network Canvas must be configured with an interview protocol in order to be used. 
 
 # Network Canvas Suite
-The Network Canvas Software Suite is how we refer to the collection of software surrounding Network Canvas. The suite contains: Architect, Network Canvas, and Server.
+The Network Canvas Software Suite is how we refer to the collection of applications surrounding Network Canvas. The suite contains: Architect, Network Canvas, and Server.
 
 # netCanvas-R
 The version of Network Canvas, and associated interview protocol, developed for the RADAR Study. Now considered obsolete.
