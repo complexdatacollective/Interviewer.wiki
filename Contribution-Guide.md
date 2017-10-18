@@ -7,4 +7,4 @@ Contributions from any team members are welcome, but please discuss your idea on
 1. **Code should be self-documenting, and as far as-is possible, self-explanatory.**
 2. **Components should gracefully handle invalid/incorrect properties.** Incorrect properties should not cause a component (or the app) to fail.
 3. **No speculative implementation.** Not ever.
-4. No committing to master. If you are under pressure, or need to fix something _that_ quickly, something else has gone wrong in our process.
+4. **No committing to master.** If you are under pressure, or need to fix something _that_ quickly, something else has gone wrong in our process.
