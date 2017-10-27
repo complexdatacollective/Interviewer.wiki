@@ -7,6 +7,10 @@ Welcome to the NetworkCanvas wiki!
  - [[Contribution Guide|Contribution Guide]]
  - [[Development Roadmap|Development Roadmap]]
 
+## Protocol
+ - [[Protocol Overview|Protocol Overview]]
+ - [[protocol.json|protocol.json]]
+
 ## Interfaces APIs
  - [[General Interface API|General Interface API]]
  - [[Name Generator|Name Generator]]
