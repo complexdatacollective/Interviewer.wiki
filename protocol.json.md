@@ -12,7 +12,10 @@ a categorical variable could be mapped to a toggle box, or a checkbox.
 data = {};
 ```
 
-The data key holds external data to be used within the app.
+The data key holds external data to be used within the app. Essentially, it functions as a data repository for things outside of the interview that might nevertheless be brought into it. Examples of how this data might be brought into an interview are through node creation (a roster network is included in the data key, and the user selects a node from this network on a roster interface), or by displaying the data on a specific interface (for example displaying census tract data stored in the data key on a map interface).
+
+Eventually we intend for it to be possible to have the data itself located elsewhere, with the data key merely containing a URI 'pointer' that can be resolved to access (or create) the data. This system would allow data to be dynamically loaded and created by other systems in response to iterview variables. For example, a previous network could be downloaded and displayed in a side panel on a name generator, based on a participant ID.
+
 
 ```
 variableRegistry.node[NODE_TYPE].displayVariable;
