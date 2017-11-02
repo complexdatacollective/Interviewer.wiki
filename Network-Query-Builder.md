@@ -1,3 +1,9 @@
+## Ego
+
+## Alter
+
+## Edge
+
 
 ``` JavaScript
 const _ = require('lodash');
@@ -19,4 +25,12 @@ const filter = functionize(method);
 const result = filter(network);
 
 console.log(result);
+```
+
+
+``` JavaScript
+return operator.or([
+  select.edge({ type: 'friend' }),
+  select.alter({ type: 'person', attribute: 'age', operator: 'GREATER_THAN', value: 29 }),
+]);
 ```
