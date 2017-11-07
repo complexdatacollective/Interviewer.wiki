@@ -6,7 +6,7 @@ The queries should be able to perform simple tests, such as the presence or abse
 
 They should also be able to perform more complex tests that depend on network traversal. For example "number of nodes at the end of an edge of type X from ego, where property Y is greater than Z is greater than zero". Real world example: "Show this stage if number of ego sex partners with HIV status equals positive is greater than zero". 
 
-We have accomplished these goals by developing a system of sub-queries build on three fundamental units (ego, edge, and alter) and seven operators. These subqueries are chained in an additive fashion to progressively filter the network. Crucially, the subqueries themselves can be expressed in simple JavaScript object format. Network Canvas and Architect will recognize queries in this format, and automatically know how to evaluate them.
+We have accomplished these goals by developing a system of sub-queries built on three fundamental units (ego, edge, and alter) and seven operators. These subqueries are chained in an additive fashion to progressively filter the network. Crucially, the subqueries themselves can be expressed in simple JavaScript object format. Network Canvas and Architect will recognize queries in this format, and automatically know how to evaluate them.
 
 If more complex logic is required (for example where the evaluation of the subqueries should not be additive), a custom query can be written in vanilla JavaScript, which may use the same building blocks as built in querying.
 
