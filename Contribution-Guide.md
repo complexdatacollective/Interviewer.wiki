@@ -5,6 +5,7 @@ Contributions from any team members are welcome, but please discuss your idea on
 ## Contribution Rules
 
 1. **Code should be self-documenting, and as far as-is possible, self-explanatory.**
-2. **Components should gracefully handle invalid/incorrect properties.** Incorrect properties should not cause a component (or the app) to fail.
-3. **No speculative implementation.** Not ever.
-4. **No committing to master.** If you are under pressure, or need to fix something _that_ quickly, something else has gone wrong in our process.
+1. **Components should gracefully handle invalid/incorrect properties.** Incorrect properties should not cause a component (or the app) to fail.
+1. **No speculative implementation.** Not ever.
+1. **No committing to master.** If you are under pressure, or need to fix something _that_ quickly, something else has gone wrong in our process.
+1. **There are no stupid questions.** No one is expected to know everything. Speak up early if there's something you're not sure about, or even if you just want a sound board to help shape a new idea.
