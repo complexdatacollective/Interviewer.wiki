@@ -2,7 +2,7 @@ This page is meant to function as a set of general principles for the code that 
 
 Contributions from any team members are welcome, but please discuss your idea on Slack first!
 
-## Contribution Rules
+***
 
 1. **Code should be self-documenting, and as far as-is possible, self-explanatory.** This means that we'd prefer if you kept your kewl new ultra-concise one liner, that uses uncommon or non-standard language features, away from the codebase. If you come up with something neat but hard to understand at a glance, a short comment will help the next person along get what you were doing without having to turn their brain into a JS compiler. 
 1. **Components should gracefully handle invalid/incorrect properties.** Incorrect properties should not cause a component (or the app) to fail. This is not so much of an issue in React 16, because you can use [error boundaries](https://gist.github.com/gaearon/0f1a7b12640d477d4b9efa79913b3775). If you are writing a new component, make sure that you use them.
