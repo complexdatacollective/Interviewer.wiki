@@ -4,9 +4,9 @@ Contributions from any team members are welcome, but please discuss your idea on
 
 ## Contribution Rules
 
-1. **Code should be self-documenting, and as far as-is possible, self-explanatory.**
-1. **Components should gracefully handle invalid/incorrect properties.** Incorrect properties should not cause a component (or the app) to fail.
-1. **No speculative implementation.** Not ever.
-1. **No committing to master.** If you are under pressure, or need to fix something _that_ quickly, something else has gone wrong in our process.
-1. **There are no stupid questions.** No one is expected to know everything. Speak up early if there's something you're not sure about, or even if you just want a sound board to help shape a new idea.
+1. **Code should be self-documenting, and as far as-is possible, self-explanatory.** This means that we'd prefer if you kept your kewl new ultra-concise one liner, that uses uncommon or non-standard language features, away from the codebase. If you come up with something neat but hard to understand at a glance, a short comment will help the next person along get what you were doing without having to turn their brain into a JS compiler. 
+1. **Components should gracefully handle invalid/incorrect properties.** Incorrect properties should not cause a component (or the app) to fail. This is not so much of an issue in React 16, because you can use [error boundaries](https://gist.github.com/gaearon/0f1a7b12640d477d4b9efa79913b3775). If you are writing a new component, make sure that you use them.
+1. **No speculative implementation.** Not ever. This is for a few reasons. Firstly, our time estimates for features depend on keeping to the existing scope. Secondly, your extension to the planned functionality could interfere with features that we actually plan to implement at a later date. Thirdly, it makes our code less readable, as the documentation won't exactly reflect the functionality of individual components or interfaces.
+1. **No committing to master.** If you are under pressure, or need to fix something _that_ quickly, something else has gone wrong in our process. Commits to master should be accompanied by a groveling apology on Slack.
+1. **There are no stupid questions.** No one is expected to know everything. Speak up early if there's something you're not sure about, or even if you just want a sound board to help shape a new idea. Our team has varied skills, and you are not expected to be the master of everything.
 1. **Don't be afraid to refactor!** Just because a set of functionality was implemented a certain way at a certain point in time doesn't mean that it is still the best way to do it now. If you are implementing functionality that changes the scope or meaning of one or more components - consider refactoring!
