@@ -41,6 +41,12 @@ The version of Network Canvas, and associated interview protocol, developed for 
 # Protocol (Interview Protocol)
 The interview protocol (or simply 'protocol') is a file that describes the interview that is to be conducted using Network Canvas.
 
-Protocol files are created in one of two ways: (1) through the Architect software using a GUI, and (2) manually by advanced users.
+Protocol files are created in one of two ways: (1) through the Architect software using a GUI, or (2) manually by advanced users.
 
-The protocol file also contains skip flow logic, which describes when certain stages should or should not be shown.
+The protocol file also contains skip flow logic, which describes when certain stages should or should not be shown based on logical tests.
+
+Interview protocols are loaded onto a client running Network Canvas, either by directly accessing a public URL, or by pairing with an instance of the Server app.
+
+# Skip flow logic
+
+To be written.
