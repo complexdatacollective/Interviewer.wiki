@@ -1,5 +1,7 @@
 DragContext()
-  - creates store
+  - creates store context
+
+// For making things interactive
 
 DragSource() => { }
 makes it draggable
@@ -12,6 +14,8 @@ DropTarget() => {
 responds to events, makes it droppable
   - accepts type
   - cb this.onDrop();
+
+// For attaching drag state to props
 
 DragSourceMonitor() => {
   isDragging()
@@ -29,8 +33,9 @@ DragLayerMonitor() => {
   getItem()
 }
 
- accepts: [ItemTypes.GLASS]
+// Misc data structure related things
 
+ accepts: [Symbol('foo')]
 
  context = {
    active: sourceId,
