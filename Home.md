@@ -14,6 +14,7 @@ Welcome to the NetworkCanvas wiki!
 ## Interfaces APIs
  - [[General Interface API|General Interface API]]
  - [[Name Generator|Name Generator]]
+ - [[Name Generator (Roster Search with Autocomplete)|Name-Generator:-Roster-Search-with-Autocomplete]]
  - [[Sociogram|Sociogram]]
  - [[Ordinal Bin|Ordinal Bin]]
  - [[Categorical Bin|Categorical Bin]]
