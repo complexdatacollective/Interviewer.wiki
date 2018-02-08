@@ -16,7 +16,7 @@ Welcome to the NetworkCanvas wiki!
  - [[Name Generator|Name Generator]]
  - [[Name Generator (Roster Search with Autocomplete)|Name-Generator:-Roster-Search-with-Autocomplete]]
  - [[Sociogram|Sociogram]]
- - [[Instructions Interface|Instructions Interface]]
+ - [[Information|Information Interface]]
  - [[Ordinal Bin|Ordinal Bin]]
  - [[Categorical Bin|Categorical Bin]]
  - [[Map|Map]]
