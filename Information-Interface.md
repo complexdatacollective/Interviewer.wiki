@@ -69,7 +69,7 @@ In addition to all properties specified in the general interface API, this inter
 | Property  | Possible Values  | Purpose 
 :-----------|:-----------------|:-------|
 | `title` <br/><sub>*Required*</sub> | A string of text | This string is displayed as large text at the top of the interface content (which is vertically centered) | 
-| `content` <br/><sub>*Optional*</sub><br/><br/>**Default:** Won't display any content | An array of content item objects | Content items are stacked vertically and rendered according to their type |
+| `items` <br/><sub>*Optional*</sub><br/><br/>**Default:** Won't display any content | An array of content item objects | Content items are stacked vertically and rendered according to their type |
 
 ### Example usage
 ``` javascript
