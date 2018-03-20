@@ -10,15 +10,15 @@ We have accomplished these goals by developing a system of sub-queries built on 
 
 If more complex logic is required (for example where the evaluation of the subqueries should not be additive), a custom query can be written in vanilla JavaScript, which may use the same building blocks as built in querying.
 
-Implementation: https://github.com/codaco/Architect/blob/feature/skip-logic-interface/src/utils/query.js
+Implementation: https://github.com/codaco/Architect/blob/master/src/utils/query.js
 
 ## Sub-queries
 
 There are three building blocks available for a sub-query: ego, alter, and edge.
 
-Ego operates only on the node representing the participant
-Alter operates only on nodes elicited by ego
-Edge operates only on edges*
+Ego operates only on the node representing the participant  
+Alter operates only on nodes elicited by ego  
+Edge operates only on edges*  
 
 \* Filtering the results from edge subqueries will also filter nodes. That is, no isolates will be created by an edge query - if a node will become an isolate after an edge sub-query, it will not be returned.
 
