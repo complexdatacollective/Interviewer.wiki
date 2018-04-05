@@ -23,15 +23,15 @@ Edge operates only on edges*
 \* Filtering the results from edge subqueries will also filter nodes. That is, no isolates will be created by an edge query - if a node will become an isolate after an edge sub-query, it will not be returned.
 
 Seven operators available for each building block: 
-- `gt`: // greater than
-- `lt`: // less than
-- `gte`: // greater than equals
-- `lte`: // less than equals
-- `eq`: // equals exactly
-- `not`: // not
-- `exists`: // exists? true : false
+- `GREATER_THAN`
+- `LESS_THAN`
+- `GREATER_THAN_OR_EQUALS`
+- `LESS_THAN_OR_EQUALS`
+- `EQUALS`
+- `NOT`
+- `EXISTS`
 
-Thus, a query can be constructed like so: 
+Thus, a query could be constructed like so: 
 
 ``` JavaScript
 const _ = require('lodash');
@@ -41,7 +41,7 @@ const network = require('./network.json');
 const method = `
 return query.and([
   query.edges({ type: 'friend' }),
-  query.alter({ type: 'person', attribute: 'age', operator: 'gt', value: 29 }),
+  query.alter({ type: 'person', attribute: 'age', operator: 'GREATER_THAN', value: 29 }),
 ]);
 `;
 
