@@ -6,7 +6,7 @@ The queries should be able to perform simple tests, such as the presence or abse
 
 They should also be able to perform more complex tests that depend on network traversal. For example "number of nodes at the end of an edge of type X from ego, where property Y is greater than Z is greater than zero". Real world example: "Show this stage if number of ego sex partners with HIV status equals positive is greater than zero". 
 
-We have accomplished these goals by developing a system of sub-queries built on three fundamental units (ego, edge, and alter) and seven operators. These subqueries are chained in an additive fashion to progressively filter the network. Crucially, the subqueries themselves can be expressed in simple JavaScript object format. Network Canvas and Architect will recognize queries in this format, and automatically know how to evaluate them.
+We have accomplished these goals by developing a system of sub-queries built on three fundamental units (ego, edge, and alter) and eight operators. These subqueries are chained in an additive fashion to progressively filter the network. Crucially, the subqueries themselves can be expressed in simple JavaScript object format. Network Canvas and Architect will recognize queries in this format, and automatically know how to evaluate them.
 
 If more complex logic is required (for example where the evaluation of the subqueries should not be additive), a custom query can be written in vanilla JavaScript, which may use the same building blocks as built in querying.
 
@@ -22,14 +22,15 @@ Edge operates only on edges*
 
 \* Filtering the results from edge subqueries will also filter nodes. That is, no isolates will be created by an edge query - if a node will become an isolate after an edge sub-query, it will not be returned.
 
-Seven operators available for each building block: 
+Eight operators available for each building block: 
 - `GREATER_THAN`
 - `LESS_THAN`
-- `GREATER_THAN_OR_EQUALS`
-- `LESS_THAN_OR_EQUALS`
-- `EQUALS`
+- `GREATER_THAN_OR_EQUAL`
+- `LESS_THAN_OR_EQUAL`
+- `EXACTLY`
 - `NOT`
 - `EXISTS`
+- `NOT_EXISTS`
 
 Thus, a query could be constructed like so: 
 
