@@ -13,36 +13,21 @@ Nodes are deleted from this interface by dragging them into the bin in the botto
 Side panels are designed to let this interface display other nodes in containers that visually separate them from the main node list. These panels can get their node data from the existing interview, or from external data embedded into the protocol. Panel presets (see below) are provided for these scenarios.
 
 Additionally, custom panel configurations can be created, that allow the interview designer to filter the nodes shown in the panel by attribute.  
-#### Panel Presets
 
-``` JavaScript
-const panelPresets = {
-  existing: {
-    title: 'Already mentioned',
-    dataSource: 'existing', // Keyword used to reference current interview network
-    filter: network => network,
+#### Panel Configuration
+
+``` Javascript
+"panels": [
+  {
+    "title": "My Network",
+    "dataSource": "existing", // Keyword used to reference current interview network
+    "filter": {} // An optional filter configuration (see https://github.com/codaco/Network-Canvas/wiki/Network-Query-Builder)
   },
-  external: {
-    title: 'From your previous visit',
-    dataSource: 'previousData', // Key in the protocol data object
-    filter: network => network,
-  },
-};
-```
-
-#### Custom Panels
-
-``` JavaScript
-const customPanel = {
-  title: 'My Panel Title',
-  dataSource: 'existing',
-  filter: network => network, // An arbitrary function that is passed a network and must return an object containing nodes and edges keys.
-};
-
-const myNameGeneratorConfig = { ...defaultConfig, {
-    panels: ['existing', customPanel],
-  },  
-}
+  {
+    "title": "My Panel Title",
+    "dataSource": "locations" // A data source embedded in the protocol file at { externalData: { locations: {} } }
+  }
+],
 ```
 
 ### Prompts
@@ -101,8 +86,14 @@ const nameGenerator = {
     "type": "person"
   },
   "panels": [
-    "existing",
-    "external"
+    {
+      title: 'My Network',
+      dataSource: 'existing'
+    },
+    {
+      title: 'Some locations',
+      dataSource: 'locations'
+    }
   ],
   "prompts": [
     {
