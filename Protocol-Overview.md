@@ -1,7 +1,7 @@
 # Structure
 
 ```
-MyProtocol.canvas/
+MyProtocol.netcanvas/
 |- protocol.json
 |- custom.js
 |- assets/
