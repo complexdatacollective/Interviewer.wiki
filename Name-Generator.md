@@ -31,12 +31,13 @@ Additionally, custom panel configurations can be created, that allow the intervi
 ```
 
 ### Prompts
+Strings of text representing a question to the participant, including bold and emphasis markdown support.
 
 ``` JavaScript
 const prompts = [
   {
     id: '6cl',
-    text: 'Within the past 6 months, who have you felt particularly close to, or discussed important personal matters with?',
+    text: 'Within the past 6 months, who have you felt _particularly_ close to, or discussed important personal matters with?',
     additionalAttributes: {
       special_category: 46,
       close_friend: true,
