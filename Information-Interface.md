@@ -10,15 +10,15 @@ Displays static text content and media relevant to explaining the next steps for
 
 #### Text
 
-Displays as a block of text with formatting.
+Displays as a block of text with formatting using markdown.
 
 ```javascript
-{ "type": "text", "content": "<p>Some arbitrary text content that can contain <strong>HTML</strong> tags.</p>" }
+{ "type": "text", "content": "Some arbitrary text content that can contain **markdown** tags." }
 ```
 
 | Property  | Possible Values  
 :-----------|:-----------------|
-| Content  | Text including html
+| Content  | Text including markdown
 
 #### Image
 
@@ -78,7 +78,7 @@ In addition to all properties specified in the general interface API, this inter
   "type": "Instructions",
   "title": "Large title text",
   "items": [
-    { "type": "text", "content": "<p>Some arbitrary text content that can contain <strong>HTML</strong> tags.</p>" },
+    { "type": "text", "content": "Some arbitrary text content that can contain **markdown** tags." },
     { "type": "audio", "content": "click_the_thing.mp3", "description": "A text description of the content of the audio" },
     { "type": "image", "content": "rubberduck.jpg", "description": "A text description of the content of the image" },
     { "type": "video", "content": "walkthough.webm", "description": "A text description of the content of the video" }
