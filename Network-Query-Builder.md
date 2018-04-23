@@ -12,6 +12,8 @@ If more complex logic is required (for example where the evaluation of the subqu
 
 Implementation: https://github.com/codaco/Architect/blob/master/src/utils/query.js
 
+[Skip logic](https://github.com/codaco/Network-Canvas/wiki/Skip-Logic) is an example of a network query.
+
 ## Sub-queries
 
 There are three building blocks available for a sub-query: ego, alter, and edge.
