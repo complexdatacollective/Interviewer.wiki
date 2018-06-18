@@ -1,27 +1,99 @@
 # Protocol.json
 
+## Overall Structure
+
+``` JavaScript
+let protocol = {
+  name: '',
+  lastModified: '',
+  description: '',
+  networkCanvasVersion: '',
+  variableRegistry: {},
+  externalData: {},
+  forms: {},
+  stages: [].
+}
+```
+
+## Metadata
+
+```
+name = '';
+```
+
+Source of the canonical name of the protocol, irrespective of filename. This name is treated as the unique identifier of the protocol.
+
+```
+lastModified = '';
+```
+
+Replaced `version` as the mechanism to determine the relative version of the protocol file. This field is examined by Network Canvas to determine if a newer version of a protocol is available.
+
+```
+details = '';
+```
+
+User facing field designed to be used for any additional information. The value of this property is shown on the new interview card for this protocol.
+
+```
+networkCanvasVersion = '';
+```
+
+Specifies the version of Network Canvas that this protocol was designed to work with. Semver format.
+
+## Variable Registry
+
+```
+variableRegistry = {
+  node: {},
+  edge: {},
+};
+```
+
+An object containing details of the fundamental node and edge types that are operated on within this interview, and any associated properties that these entities may have.
+
+``` JavaScript
+variableRegistry.node[NODE_TYPE] = {
+  label: '', // A human readable label for this node type. For example, a node type of "health_venue" may use "Health Venue".
+  color: '', // [optional] Allows the user to override automatic color sequencing and specify a specific value in the color sequence for this node type
+  displayVariable: '', // [optional] Used to tell network canvas which variable to use for the visual representation of the node.
+  iconVariant: {}, // [optional] Used to define the icon shown when creating a new node of this type.
+  variables: {}, // See below
+};
+```
+Each named entry in the node key corresponds to an object representing a node "type" (such as "person", "friend", "place", or "venue"). This object contains multiple properties, defining various attributes of this node.
+
+``` Javascript
+variableRegistry.node[NODE_TYPE].variables[VARIABLE_NAME] = {
+  label: '', // A human readable short label for this variable.
+  description: '', // A human readable description for this variable
+  type: '', // A valid variable type. For types, see below.
+  validation: {}, // Validation rules, using redux-form compatible syntax.
+}
+```
+
+An object describing a variable for a node of type `NODE_TYPE`. Valid variable types can be found [[here|Variable Types]].
+
+## External Data
+
+```
+data = {};
+```
+
+The data key holds external data to be used within the interview. Essentially, it functions as a data repository for things outside of the interview that might nevertheless be brought into it. Examples of how this data might be brought into an interview are through node creation (a roster network is included in the data key, and the user selects a node from this network on a roster interface), or by displaying the data on a specific interface (for example displaying census tract data stored in the data key on a map interface).
+
+Eventually we intend for it to be possible to have the data itself located elsewhere, with the data key merely containing a URI 'pointer' that can be resolved to access (or create) the data. This system would allow data to be dynamically loaded and created by other systems in response to interview variables. For example, a previous network could be downloaded and displayed in a side panel on a name generator, based on a participant ID.
+
+
+## Forms
+
 ```
 forms = [];
 ```
 
 Forms map variables defined in the registry to components.
 For example, a text variable might be mapped to an input component, and
-a categorical variable could be mapped to a toggle box, or a checkbox.
-
-```
-data = {};
-```
-
-The data key holds external data to be used within the app. Essentially, it functions as a data repository for things outside of the interview that might nevertheless be brought into it. Examples of how this data might be brought into an interview are through node creation (a roster network is included in the data key, and the user selects a node from this network on a roster interface), or by displaying the data on a specific interface (for example displaying census tract data stored in the data key on a map interface).
-
-Eventually we intend for it to be possible to have the data itself located elsewhere, with the data key merely containing a URI 'pointer' that can be resolved to access (or create) the data. This system would allow data to be dynamically loaded and created by other systems in response to interview variables. For example, a previous network could be downloaded and displayed in a side panel on a name generator, based on a participant ID.
-
-
-```
-variableRegistry.node[NODE_TYPE].displayVariable;
-```
-
-Used to tell network canvas which variable to use for the visual representation of the node. Should default to the first variable of type 'text' if not provided.
+a boolean variable could be mapped to a toggle box, or a checkbox.
 
 ```
 forms[NODE_TYPE] = { /* form definition */ };
@@ -41,6 +113,9 @@ forms[NODE_TYPE].fields[].value = "return new Date().toString();";
 
 This is intended as an example of a hidden field that has a value set when the form is shown. Will this work?
 
+
+## Stages
+
 ```
 stages[].prompts[].filter = "return operator.or([\nselect.edge({ type: 'friend' }),\nselect.alter({ type: 'person', attribute: 'age', operator: 'GREATER_THAN', value: 29 })]);",
 ```
@@ -52,3 +127,5 @@ stages[].prompts[].disabled = "return operator.or([\nselect.edge({ type: 'friend
 ```
 
 put nodes matched here into the disabled state.
+
+
