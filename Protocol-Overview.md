@@ -3,6 +3,6 @@
 ```
 MyProtocol.netcanvas/
 |- protocol.json
-|- custom.js
+|- custom.css
 |- assets/
 ```
