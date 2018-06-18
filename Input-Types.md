@@ -12,7 +12,4 @@
 - `<CheckboxGroup />`
 - `<ToggleGroup />`
 - `<ToggleButtonGroup />`
-- `<Checkbox />`
-- `<Toggle />`
-- `<ToggleButton />`
 - hidden
