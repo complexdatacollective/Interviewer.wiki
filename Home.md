@@ -10,6 +10,8 @@ Welcome to the NetworkCanvas wiki!
 ## Protocol
  - [[Protocol Overview|Protocol Overview]]
  - [[protocol.json|protocol.json]]
+ - [[Variable Types|Variable Types]]
+ - [[Input Types|Input Types]]
 
 ## Interfaces APIs
  - [[General Interface API|General Interface API]]
