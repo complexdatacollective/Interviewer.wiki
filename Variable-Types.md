@@ -1,4 +1,4 @@
-This page provides a list of variable types supported within network canvas, along with the input types that they can be mapped to. This is work in progress. Please add/update as you develop new features or notice something is missing.
+This page provides a list of variable types supported within network canvas, along with the [input types](https://github.com/codaco/Network-Canvas/wiki/Input-Types) that they can be mapped to. This is work in progress. Please add/update as you develop new features or notice something is missing.
 
 ## text
 > A simple string value.
