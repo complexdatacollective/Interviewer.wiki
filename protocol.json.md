@@ -11,7 +11,7 @@ let protocol = {
   variableRegistry: {},
   externalData: {},
   forms: {},
-  stages: [].
+  stages: []
 }
 ```
 
@@ -24,10 +24,16 @@ name = '';
 Source of the canonical name of the protocol, irrespective of filename. This name is treated as the unique identifier of the protocol.
 
 ```
-lastModified = '';
+lastModified = 'YYYY-MM-DDTHH:mm:ss.sssZ';
 ```
 
-Replaced `version` as the mechanism to determine the relative version of the protocol file. This field is examined by Network Canvas to determine if a newer version of a protocol is available.
+Replaced `version` as the mechanism to determine the relative version of the protocol file. Format: [ECMA-262 Date Time String](https://www.ecma-international.org/ecma-262/8.0/index.html#sec-date-time-string-format). This field may be used to display a protocol's modification time to users.
+
+```
+description = '';
+```
+
+A short description of the protocol. Displayed to users.
 
 ```
 details = '';
