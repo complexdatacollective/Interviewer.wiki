@@ -39,3 +39,9 @@
     - [ ] I can resume a session by reloading app
     - [ ] I can export data from last stage (if server has that protocol)
     - [ ] I see an export error on export (if server does not have that protocol)
+
+### Forms
+
+- [ ] I can submit a node form
+- [ ] I can navigate and submit a Form Wizard form (iOS/Android)
+- [ ] I can navigate and submit a Form Wizard form, with "add another" checked (iOS/Android)
