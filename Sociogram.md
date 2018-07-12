@@ -12,9 +12,9 @@ In addition to all properties specified in the general interface API, this inter
 
 
 
-### Example usage
-``` JavaScript
-const sociogram = {
+### Example configuration
+```JSON
+{
       "id": "sociogram",
       "type": "Sociogram",
       "label": "Sociogram",
@@ -41,9 +41,12 @@ const sociogram = {
             "allowHighlighting": true
           },
           "disable": "return operator.or([\nselect.edge({ type: 'friend' }),\nselect.alter({ type: 'person', attribute: 'age', operator: 'LESS_THAN', value: 29 })]);",
-          "nodeBinSortOrder": {
-            "nickname": "DESC"
-          },
+          "sortOrderBy": [
+            {
+              "property": "nickname",
+              "direction": "desc"
+            }
+          ],
           "background": {
             "concentricCircles": 4,
             "skewedTowardCenter": true
