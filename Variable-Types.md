@@ -35,7 +35,7 @@ This page provides a list of variable types supported within network canvas, alo
 > An unordered group of options, where values can comprise any number of options. 
 #### Valid input components:
 - `<CheckboxGroup />`
-- `<ToggleGroup />`
+- ~`<ToggleGroup />`~ (not implemented?)
 - `<ToggleButtonGroup />`
 
 ## layout
