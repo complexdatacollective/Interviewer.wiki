@@ -58,13 +58,3 @@ Skip logic provides interfaces an API to use a [Network Query](https://github.co
         }
       }
 ```
-
-### Example usage using a filter string
-```
-      "skipLogic": {
-        "action": "SHOW",
-        "operator": "EXACTLY",
-        "value": "3",
-        "filter": "return query.and([query.edgeRule({ type: 'friend' }), query.alterRule({ type: 'person', attribute: 'age', operator: 'GREATER_THAN', value: 29 }),]);"
-      }
-```
