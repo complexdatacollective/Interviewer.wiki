@@ -18,9 +18,15 @@ Here's a simple example which will label every node with a compound property (in
 /**
  * @param  {Object} data
  * @param  {Object} data.node All props for the node requiring a label
+ * @param  {string} data.node.networkCanvasId Unique ID for the node. Note that if your data
+ *                                            happens to already contain a property named
+ *                                            "networkCanvasId", your prop will take precedence,
+ *                                            and this cannot be used to identify edge connections.
  * @param  {Object} data.network The current state of the network in this session
- * @param  {Array} data.network.nodes
- * @param  {Array} data.network.edges
+ * @param  {Array} data.network.nodes Each node has a unique `networkCanvasId` prop
+ * @param  {Array} data.network.edges Edges contain `to` and `from` props which
+ *                                    correspond to nodes' `networkCanvasId` values
+ *
  * @return {string|Promise} a label for the input node, or
  *                          a promise that resolves to the label
  */
@@ -28,6 +34,8 @@ function nodeLabelWorker({ node, network }) {
   return `${node.first_name[0]} ${node.last_name}`;
 }
 ```
+
+In addition to attributes specified from a protocol, each node will contain a unique `networkCanvasId` property which can be used to identify the node in the network.
 
 The `nodeLabelWorker` function will be executed asynchronously in a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) environment. It will be further restricted by the Content Security Policy of the app; you should not rely on network access within the labeling function.
 
