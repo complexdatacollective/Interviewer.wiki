@@ -15,7 +15,9 @@ let protocol = {
 }
 ```
 
-## Metadata
+## Name
+
+**Required.**
 
 ```
 name = '';
@@ -23,31 +25,9 @@ name = '';
 
 Source of the canonical name of the protocol, irrespective of filename. This name is treated as the unique identifier of the protocol.
 
-```
-lastModified = 'YYYY-MM-DDTHH:mm:ss.sssZ';
-```
-
-Replaced `version` as the mechanism to determine the relative version of the protocol file. Format: [ECMA-262 Date Time String](https://www.ecma-international.org/ecma-262/8.0/index.html#sec-date-time-string-format). This field may be used to display a protocol's modification time to users.
-
-```
-description = '';
-```
-
-A short description of the protocol. Displayed to users.
-
-```
-details = '';
-```
-
-User facing field designed to be used for any additional information. The value of this property is shown on the new interview card for this protocol.
-
-```
-networkCanvasVersion = '';
-```
-
-Specifies the version of Network Canvas that this protocol was designed to work with. Semver format.
-
 ## Variable Registry
+
+**Required.** May be empty.
 
 ```
 variableRegistry = {
@@ -79,6 +59,56 @@ variableRegistry.node[NODE_TYPE].variables[VARIABLE_NAME] = {
 ```
 
 An object describing a variable for a node of type `NODE_TYPE`. Valid variable types can be found [[here|Variable Types]].
+
+## Stages
+
+**Required. Must contain at least one stage object.**
+
+```
+{
+  "id": "",
+  "type": "",
+  "label": "",
+  "form": "",
+  "subject": {
+    "entity": "",
+    "type": ""
+  },
+  "panels": [],
+  "prompts": []
+}
+```
+
+- "type": one of NameGenerator, NameGeneratorList, NameGeneratorAutoComplete, OrdinalBin, Sociogram, or Information. See [interfaces](https://github.com/codaco/Network-Canvas/wiki#interfaces).
+- "prompts": each prompt definition is specific to the [type](https://github.com/codaco/Network-Canvas/wiki#interfaces).
+- "panels": may be defined for the [Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator)
+- "subject": Defines the node type; see the [documentation of Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#interface-specific-api)
+
+## Metadata
+
+```
+lastModified = 'YYYY-MM-DDTHH:mm:ss.sssZ';
+```
+
+Replaced `version` as the mechanism to determine the relative version of the protocol file. Format: [ECMA-262 Date Time String](https://www.ecma-international.org/ecma-262/8.0/index.html#sec-date-time-string-format). This field may be used to display a protocol's modification time to users.
+
+```
+description = '';
+```
+
+A short description of the protocol. Displayed to users.
+
+```
+details = '';
+```
+
+User facing field designed to be used for any additional information. The value of this property is shown on the new interview card for this protocol.
+
+```
+networkCanvasVersion = '';
+```
+
+Specifies the version of Network Canvas that this protocol was designed to work with. Semver format.
 
 ## External Data
 
@@ -118,20 +148,5 @@ forms[NODE_TYPE].fields[].value = "return new Date().toString();";
 ```
 
 This is intended as an example of a hidden field that has a value set when the form is shown. Will this work?
-
-
-## Stages
-
-```
-stages[].prompts[].filter = "return operator.or([\nselect.edge({ type: 'friend' }),\nselect.alter({ type: 'person', attribute: 'age', operator: 'GREATER_THAN', value: 29 })]);",
-```
-
-filter nodes by these criteria.
-
-```
-stages[].prompts[].disabled = "return operator.or([\nselect.edge({ type: 'friend' }),\nselect.alter({ type: 'person', attribute: 'age', operator: 'LESS_THAN', value: 29 })]);",
-```
-
-put nodes matched here into the disabled state.
 
 
