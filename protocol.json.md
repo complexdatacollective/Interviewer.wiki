@@ -143,10 +143,8 @@ forms[NODE_TYPE].fields[].variable = 'firstName';
 
 These variables are assumed to be children of the object type that is being created.
 
-```
-forms[NODE_TYPE].fields[].value = "return new Date().toString();";
-```
+Hidden fields can be specified to automatically add static values to data. See [[Input Types|Input-Types]] for all available field types.
 
-This is intended as an example of a hidden field that has a value set when the form is shown. Will this work?
+### Dynamic value generation
 
-
+To support use cases where arbitrary dynamic data should be created automatically, we plan to eventually support expression evaluation in a manner similar to [[custom node labeling|Node-Labeling#custom-node-labeling-advanced]].
