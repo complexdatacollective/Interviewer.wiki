@@ -38,6 +38,8 @@ variableRegistry = {
 
 An object containing details of the fundamental node and edge types that are operated on within this interview, and any associated properties that these entities may have.
 
+### Node type definitions
+
 ``` JavaScript
 variableRegistry.node[NODE_TYPE] = {
   label: '', // A human readable label for this node type. For example, a node type of "health_venue" may use "Health Venue".
@@ -49,16 +51,35 @@ variableRegistry.node[NODE_TYPE] = {
 ```
 Each named entry in the node key corresponds to an object representing a node "type" (such as "person", "friend", "place", or "venue"). This object contains multiple properties, defining various attributes of this node.
 
+### Variables
+
 ``` Javascript
 variableRegistry.node[NODE_TYPE].variables[VARIABLE_NAME] = {
   label: '', // A human readable short label for this variable.
   description: '', // A human readable description for this variable
   type: '', // A valid variable type. For types, see below.
-  validation: {}, // Validation rules, using redux-form compatible syntax.
+  validation: {}, // Validation rules
 }
 ```
 
 An object describing a variable for a node of type `NODE_TYPE`. Valid variable types can be found [[here|Variable Types]].
+
+### Validations
+
+```javascript
+validation: {
+  required: true,
+  requiredAcceptsNull: true,
+  minLength: 0,
+  maxLength: 0,
+  minValue: 0,
+  maxValue: 0,
+  minSelected: 0,
+  maxSelected: 0
+}
+```
+
+An object with zero or more properties having boolean or numeric values (see example) that describe the validations that should be applied during creation and editing.
 
 ## Stages
 
