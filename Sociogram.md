@@ -41,7 +41,7 @@ In addition to all properties specified in the general interface API, this inter
             "allowHighlighting": true
           },
           "disable": "return operator.or([\nselect.edge({ type: 'friend' }),\nselect.alter({ type: 'person', attribute: 'age', operator: 'LESS_THAN', value: 29 })]);",
-          "sortOrderBy": [
+          "sortOrder": [
             {
               "property": "nickname",
               "direction": "desc"
