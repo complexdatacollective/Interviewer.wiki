@@ -37,7 +37,6 @@ In addition to all properties specified in the general interface API, this inter
           },
           "highlight": {
             "variable": "has_given_advice",
-            "value": true,
             "allowHighlighting": true
           },
           "disable": "return operator.or([\nselect.edge({ type: 'friend' }),\nselect.alter({ type: 'person', attribute: 'age', operator: 'LESS_THAN', value: 29 })]);",
