@@ -16,7 +16,7 @@ Skip logic provides interfaces an API to use a [Network Query](https://github.co
 | `filter.rules.options.type` <br/><sub>*Required*</sub>  | A string describing which type to use from the network, e.g. 'person' or 'friend'  | Describes which type of node or edge to include in the query.  |
 | `filter.rules.options.attribute` <br/><sub>*Required*</sub>  | A string denoting an edge or node attribute.  | Describes which attribute value to match against.  |
 | `filter.rules.options.operator` <br/><sub>*Required*</sub>  | 'EXISTS', 'NOT_EXISTS', 'EXACTLY', 'NOT', 'GREATER_THAN', 'GREATER_THAN_OR_EQUAL', 'LESS_THAN', 'LESS_THAN_OR_EQUAL'  | These rules are evaluated against the network.  |
-| `filter.rules.options.value`  | A string, number, etc  | Used in the subquery comparison to match against node/edge attribute's values.  |
+| `filter.rules.options.value`  | A string, number, etc. This is optional if the rule `operator` is 'EXISTS' or 'NOT_EXISTS'; otherwise, a value must be specified. | Used in the subquery comparison to match against node/edge attribute's values.  |
 
 ### Example usage using a filter object
 ```
