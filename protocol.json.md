@@ -42,6 +42,7 @@ An object containing details of the fundamental node and edge types that are ope
 
 ``` JavaScript
 variableRegistry.node[NODE_TYPE] = {
+  name: '', // A field name that will be used (for example) when exporting data from the app
   label: '', // A human readable label for this node type. For example, a node type of "health_venue" may use "Health Venue".
   color: '', // [optional] Allows the user to override automatic color sequencing and specify a specific value in the color sequence for this node type
   displayVariable: '', // [optional] Used to tell network canvas which variable to use for the visual representation of the node.
