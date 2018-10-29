@@ -75,7 +75,7 @@ In addition to all properties specified in the general interface API, this inter
 ``` javascript
 {
   // ...required stage parameters
-  "type": "Instructions",
+  "type": "Information",
   "title": "Large title text",
   "items": [
     { "type": "text", "content": "Some arbitrary text content that can contain **markdown** tags." },
