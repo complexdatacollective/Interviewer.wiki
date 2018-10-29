@@ -3,11 +3,11 @@ The following input types may be used as the value for a [[form field component|
 - `Text`
 - `Checkbox`
 - `CheckboxGroup`
+- `NumberInput`
 - `Toggle`
 - `ToggleButtonGroup`
 - `RadioGroup`
 - `hidden`
-- `NumberInput` (not implemented)
 - `NumberCounter` (not implemented)
 - `NumberWheel` (not implemented)
 - `Date` (not implemented)
