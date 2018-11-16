@@ -21,11 +21,13 @@ Additionally, custom panel configurations can be created, that allow the intervi
 ``` Javascript
 "panels": [
   {
+    "id": "1", // unique within this collection
     "title": "My Network",
     "dataSource": "existing", // Keyword used to reference current interview network
     "filter": {} // An optional filter configuration (see https://github.com/codaco/Network-Canvas/wiki/Network-Query-Builder)
   },
   {
+    "id": "2",
     "title": "My Panel Title",
     "dataSource": "locations" // A data source embedded in the protocol file at { externalData: { locations: {} } }
   }
