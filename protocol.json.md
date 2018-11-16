@@ -196,18 +196,34 @@ For example, a text variable might be mapped to an input component, and
 a boolean variable could be mapped to a toggle box, or a checkbox.
 
 ```
-forms[NODE_TYPE] = { /* form definition */ };
+forms[FORM_NAME] = {
+  title: '',
+  entity: 'node',
+  type: NODE_TYPE_ID,
+  optionToAddAnother: true,
+  fields: []
+};
 ```
 
 By default, an interface will look for a form with the same name as the object type.
 
+- "title": **Required**.
+- "entity": **Required**. Only 'node' is supported for now.
+- "type": **Required**. The type [of entity] to create. A string ID matching a key in the [variable registry](https://github.com/codaco/Network-Canvas/wiki/protocol.json#variable-registry).
+- "fields": **Required**. An array of field definitions. See below.
+- "optionToAddAnother": A boolean value; will present an option to the user to "create another" when submitting a form.
+
 ```
-forms[NODE_TYPE].fields[].variable = 'firstName';
+forms[FORM_NAME].fields = [{
+  variable: VARIABLE_ID,
+  component: '',
+  label: '',
+}]
 ```
 
-These variables are assumed to be children of the object type that is being created.
-
-Hidden fields can be specified to automatically add static values to data. See [[Input Types|Input-Types]] for all available field types.
+- "variable": **Required**. A string ID matching a key in the type's [variable definitions](https://github.com/codaco/Network-Canvas/wiki/protocol.json#variables), denoting an edge or node attribute.
+- "component": **Required** . See [[Input Types|Input-Types]] for all available component types. Hidden fields can be specified to automatically add static values to data.
+- "label": displayed to the user for this field
 
 ### Dynamic value generation
 
