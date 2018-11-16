@@ -2,6 +2,8 @@
 
 Interface for explaining following interfaces using text/video/audio.
 
+An Information Interface presents a series of `item`s in sequence, similar to prompts in other interfaces. Each `item` must be one of the content types below (text, video, image, or audio).
+
 ## Behavior
 
 Displays static text content and media relevant to explaining the next steps for the participant during an interview. Audio/Video media is autoplayed and rendered with controls.
