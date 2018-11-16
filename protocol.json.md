@@ -86,7 +86,7 @@ An object with zero or more properties having boolean or numeric values (see exa
 
 **Required. Must contain at least one stage object.**
 
-```
+```json
 {
   "id": "",
   "type": "",
@@ -97,12 +97,17 @@ An object with zero or more properties having boolean or numeric values (see exa
     "type": ""
   },
   "panels": [],
-  "prompts": []
+  "prompts": [],
+  "items": []
 }
 ```
 
-- "type": one of NameGenerator, NameGeneratorList, NameGeneratorAutoComplete, OrdinalBin, Sociogram, or Information. See [interfaces](https://github.com/codaco/Network-Canvas/wiki#interfaces).
-- "prompts": each prompt definition is specific to the [type](https://github.com/codaco/Network-Canvas/wiki#interfaces).
+- "id": **Required.** A string that uniquely identifies this stage in the collection of stages.
+- "type": **Required.** One of: NameGenerator, NameGeneratorList, NameGeneratorAutoComplete, OrdinalBin, Sociogram, or Information. See [interfaces](https://github.com/codaco/Network-Canvas/wiki#interfaces).
+- "label": **Required.** A string that is displayed to the user for this stage
+- Either "prompts" or "items" is **required**; each defines content for the stage
+  - "items" is required if `type` is "Information". See [[Information interface|Information-Interface]].
+  - "prompts" is required for all other `type`s. Each prompt definition is specific to the [type](https://github.com/codaco/Network-Canvas/wiki#interfaces).
 - "panels": may be defined for the [Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator)
 - "subject": Defines the node type; see the [documentation of Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#interface-specific-api)
 
