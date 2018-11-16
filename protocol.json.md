@@ -108,6 +108,7 @@ An object with zero or more properties having boolean or numeric values (see exa
 - Either "prompts" or "items" is **required**; each defines content for the stage
   - "items" is required if `type` is "Information". See [[Information interface|Information-Interface]].
   - "prompts" is required for all other `type`s. Each prompt definition is specific to the [type](https://github.com/codaco/Network-Canvas/wiki#interfaces).
+- "form": A string that identifies a form to use for node creation and editing on this stage. If defined, a [[form definition|protocol.json#forms]] must exist with that name
 - "panels": may be defined for the [Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator)
 - "subject": Defines the node type; see the [documentation of Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#interface-specific-api)
 
