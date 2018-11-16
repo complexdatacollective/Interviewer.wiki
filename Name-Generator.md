@@ -76,6 +76,12 @@ In addition to all properties specified in the general interface API, this inter
 | `panels` <br/><sub>*Optional*</sub><br/><br/>**Default:** `[]` | Array consisting of *a maximum of two* objects. Each supplied object *must* contain a `dataSource` property, and may also contain the properties `title`, and `filter`.  (See "Side Panels" above).| This property changes the visibility and behavior of side panels on the Name Generator interface.<br/><br/>An object with dataSource equal to 'existing' allows us to present nodes already created elsewhere in the interview that can potentially be assigned the custom variables associated with the current name generator and prompt.<br/><br/>Any other dataSource property creates a panel that contains nodes from an external data source in the data object of the protocol (identified by that value).  |
 | `prompts` <br/><sub>*Required*</sub><br/><br/>**Default:** none | An array of one or more prompt objects (see prompts section above for details) | This defines a list of questions (or tasks) for the respondent to complete on this interface. The user may wish to ask one question per interface (therefore providing only one prompt), or ask several questions on a similar theme. <br/><br/>Each prompt also specifies any variables that are to be added to any nodes that are created.  |
 
+### Prompts
+
+In addition to the [[general prompt properties|protocol.json#prompts]], the following properties are available:
+
+- "additionalAttributes": a dictionary-like object which specifies default values to be added to nodes upon creation, if not specified by the user
+
 
 ### Example usage
 ``` JavaScript
