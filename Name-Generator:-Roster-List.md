@@ -140,7 +140,7 @@ In addition to all prompt properties specified in the name generator API, this i
 :-----------|:-----------------|:-------|
 | `dataSource` <br/><sub>*Required*</sub> | A key in the `"externalData"` registry. | This key identifies a data source to be searched and, subsequently, from which to create nodes | 
 | `cardOptions` <br/><sub>*Required*</sub> | An object containing the following structures |  | 
-| `cardOptions.displayLabel` <br/><sub>*Required*</sub> | A field name that exists in the data (identified by `dataSource`) | This parameter defines the main display lable for nodes and search results in the interface |
+| `cardOptions.displayLabel` <br/><sub>*Required*</sub> | A field key that exists in the data (identified by `dataSource`) | This parameter defines the main display lable for nodes and search results in the interface |
 | `cardOptions.additionalProperties` <br/><sub>*Optional*</sub><br/><br/>**Default:** `[]` | Array consisting of zero or more objects, each with a `"label"` and `"variable"` key that refer to a type (identified by `dataSource`) in the variable registry.| This defines additional labels and values to display on a node (e.g., to disambiguate between nodes sharing the same displayLabel)  |
 | `sortOptions` <br/><sub>*Optional*</sub><br/><br/> **Default:** `{}` | An object containing the following structures |  | 
 | `sortOptions.sortOrder` <br/><sub>*Optional*</sub><br/><br/> **Default:**`cardOptions.displayLabel` in descending order | object with a key that refers to a type defined in the external data and a value of `"ASC"` or `"DESC"` | Defines initial sort field and direction |
