@@ -75,7 +75,7 @@ variableRegistry.node[NODE_TYPE_ID].variables[VARIABLE_ID] = {
 
 An object describing a variable for a node type.
 
-- "name": **Required**. The variable name to use when referring to a node of this type, for example when exporting data.
+- "name": **Required**. Must be unique within this collection of variables. The variable name to use when referring to a node of this type, for example when exporting data.
 - "type": A valid variable type. Valid variable types can be found [[here|Variable Types]].
 - "label": A human-readable, short label for this variable
 - "description": A human-readable description for this variable
