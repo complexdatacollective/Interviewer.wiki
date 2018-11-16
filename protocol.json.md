@@ -134,10 +134,19 @@ variableRegistry.edge[EDGE_TYPE_ID] = {
 - "label": **Required.** A string that is displayed to the user for this stage
 - Either "prompts" or "items" is **required**; each defines content for the stage
   - "items" is required if `type` is "Information". See [[Information interface|Information-Interface]].
-  - "prompts" is required for all other `type`s. Each prompt definition is specific to the [type](https://github.com/codaco/Network-Canvas/wiki#interfaces).
+  - "prompts" is required for all other `type`s.
 - "form": A string that identifies a form to use for node creation and editing on this stage. If defined, a [[form definition|protocol.json#forms]] must exist with that name
 - "panels": may be defined for the [Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator)
 - "subject": Defines the node type; see the [documentation of Name Generator](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#interface-specific-api)
+
+### Prompts
+
+General Attributes:
+
+- "id": **Required**. Unique within this collection of prompts.
+- "text": **Required**. The prompt text displayed to the user.
+
+Other [interface types](https://github.com/codaco/Network-Canvas/wiki#interfaces) define more specific properties for their prompts.
 
 ## Metadata
 
