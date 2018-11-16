@@ -2,7 +2,7 @@
 
 Interface for explaining following interfaces using text/video/audio.
 
-An Information Interface presents a series of `item`s in sequence, similar to prompts in other interfaces. Each `item` must be one of the content types below (text, video, image, or audio).
+An Information Interface presents a series of `item`s in sequence, similar to prompts in other interfaces. Each `item` must contain a unique "id" prop and be identified as of the content types below (text, video, image, or audio).
 
 ## Behavior
 
@@ -80,10 +80,10 @@ In addition to all properties specified in the general interface API, this inter
   "type": "Information",
   "title": "Large title text",
   "items": [
-    { "type": "text", "content": "Some arbitrary text content that can contain **markdown** tags." },
-    { "type": "audio", "content": "click_the_thing.mp3", "description": "A text description of the content of the audio" },
-    { "type": "image", "content": "rubberduck.jpg", "description": "A text description of the content of the image" },
-    { "type": "video", "content": "walkthough.webm", "description": "A text description of the content of the video" }
+    { "id":"1", "type": "text", "content": "Some arbitrary text content that can contain **markdown** tags." },
+    { "id":"2", "type": "audio", "content": "click_the_thing.mp3", "description": "A text description of the content of the audio" },
+    { "id":"3", "type": "image", "content": "rubberduck.jpg", "description": "A text description of the content of the image" },
+    { "id":"4", "type": "video", "content": "walkthough.webm", "description": "A text description of the content of the video" }
   ]
 },
 // ...
