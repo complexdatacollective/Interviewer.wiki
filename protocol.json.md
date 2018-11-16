@@ -98,6 +98,17 @@ validation: {
 
 An object with zero or more properties having boolean or numeric values (see example) that describe the validations that should be applied during creation and editing.
 
+### Edge type definitions
+
+Edge types are defined in a format similar to [[Node types|protocol.json#node-type-definitions]]; however, `variables` is **not** required, and node-specific properties such as "displayVariable" are not permitted.
+
+```
+variableRegistry.edge[EDGE_TYPE_ID] = {
+  name: '',
+  label: '',
+}
+```
+
 ## Stages
 
 **Required. Must contain at least one stage object.**
