@@ -41,29 +41,45 @@ An object containing details of the fundamental node and edge types that are ope
 ### Node type definitions
 
 ``` JavaScript
-variableRegistry.node[NODE_TYPE] = {
-  name: '', // A field name that will be used (for example) when exporting data from the app
-  label: '', // A human readable label for this node type. For example, a node type of "health_venue" may use "Health Venue".
-  color: '', // [optional] Allows the user to override automatic color sequencing and specify a specific value in the color sequence for this node type
-  displayVariable: '', // [optional] Used to tell network canvas which variable to use for the visual representation of the node.
-  iconVariant: {}, // [optional] Used to define the icon shown when creating a new node of this type.
-  variables: {}, // See below
+variableRegistry.node[NODE_TYPE_ID] = {
+  name: '',
+  label: '',
+  color: '',
+  displayVariable: '',
+  iconVariant: {},
+  variables: {},
 };
 ```
-Each named entry in the node key corresponds to an object representing a node "type" (such as "person", "friend", "place", or "venue"). This object contains multiple properties, defining various attributes of this node.
+Each entry in the node object defines a node "type" (such as "person", "friend", "place", or "venue"). The type is identified by a `NODE_TYPE_ID` key. This ID may equal the `name` for simplicity. All references to the node type elsewhere in the protocol will use this key/ID as an identifier.
+
+This object contains multiple properties, defining various attributes of this node.
+
+- "name": **Required**. A short, readable name that identifies the node type to users in Architect.
+- "label": **Required**. A human readable label for this node type. For example, a node with name "health_venue" may use "Health Venue".
+- "variables": **Required**. See below.
+- "displayVariable": [recommended] Used to tell Network Canvas which variable to use for the visual representation of the node, if it does not have a "label" property set directly. If not defined, Network Canvas will attempt to find another text variable to use. If defined, this value must be a string corresponding to one of the keys in the `variables` object (see below).
+- "color": [optional] Allows the user to override automatic color sequencing and specify a specific value in the color sequence for this node type
+- "iconVariant": [optional] Used to define the icon shown when creating a new node of this type.
 
 ### Variables
 
 ``` Javascript
-variableRegistry.node[NODE_TYPE].variables[VARIABLE_NAME] = {
-  label: '', // A human readable short label for this variable.
-  description: '', // A human readable description for this variable
-  type: '', // A valid variable type. For types, see below.
-  validation: {}, // Validation rules
+variableRegistry.node[NODE_TYPE_ID].variables[VARIABLE_ID] = {
+  name: '',
+  type: '',
+  label: '',
+  description: '',
+  validation: {},
 }
 ```
 
-An object describing a variable for a node of type `NODE_TYPE`. Valid variable types can be found [[here|Variable Types]].
+An object describing a variable for a node type.
+
+- "name": **Required**. The variable name to use when referring to a node of this type, for example when exporting data.
+- "type": A valid variable type. Valid variable types can be found [[here|Variable Types]].
+- "label": A human-readable, short label for this variable
+- "description": A human-readable description for this variable
+- "validation:: Validation rules (see below)
 
 ### Validations
 
