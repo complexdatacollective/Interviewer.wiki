@@ -10,8 +10,6 @@ See [[General Interface API|general-interface-API]].
 ## Interface Specific API
 In addition to all properties specified in the general interface API, this interface has the following parameters:
 
-
-
 ### Example configuration
 ```JSON
 {
@@ -54,3 +52,5 @@ In addition to all properties specified in the general interface API, this inter
       ]
     }
 ```
+
+- "layoutVariable": A string ID matching a key in the edge type's [variable definitions](https://github.com/codaco/Network-Canvas/wiki/protocol.json#variables).
