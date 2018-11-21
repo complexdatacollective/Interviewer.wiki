@@ -82,7 +82,7 @@ To change the display of nodes on an interface, use the `"cardOptions"` object:
 
 Example:
 
-```JSON
+```json5
 {
   "prompts": [
     {
@@ -106,9 +106,11 @@ Example:
         ]
       },
       "sortOptions": {
-        "sortOrder": {
-          "name": "ASC"
-        },
+        // sortOrder function accepts array of properties, but here we allow a max of 1
+        "sortOrder": [{
+          "property": "c5fee926-855d-4419-b5bb-54e89010cea6",
+          "direction": "desc"
+         }],
         "sortableProperties": [
           {
             "label": "Pupil Name",
