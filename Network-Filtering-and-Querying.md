@@ -64,7 +64,7 @@ When used within a query, we must describe how to interpret the result of this r
 - `COUNT_LESS_THAN_OR_EQUAL`
 - `COUNT_EXACTLY`
 
-Using these operators, we can reduce the outcome of the rule to a true or false value. For example
+Using these operators, we can reduce the outcome of the rule to a true or false value. For example:
 
 `Count of alters of type 'Person' with attribute 'age' greater than or equal to 18 is greater than 0`
 
