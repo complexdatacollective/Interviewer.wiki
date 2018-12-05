@@ -40,17 +40,21 @@ Using the entity type in combination within an operator allows the construction 
 
 ### Querying and "truthiness"
 
-As mentioned, querying returns a boolean value representing if a filtered network satisfies a "top level constraint".
+As mentioned previously, the querying operation returns a boolean value that represents if the rules applied to the network model satisfy a "top level constraint".
 
-The value of the top level constraint is determined by the "truthiness" of the individual rules themselves. If rules are joined by `AND` statements, and all individual rules evaluate to `true`, so will the top level constraint. Conversely, if any individual rules evaluate to false, so too will the top level constraint.
+The value of the top level constraint is determined by the "truthiness" of the individual rules themselves, along with the joining method. 
+
+For example, if rules are joined by `AND` statements, and all individual rules evaluate to `true`, so will the top level constraint. Conversely, if any individual rules evaluate to false, so too will the top level constraint.
 
 If rules are joined by `OR` statements, any individual rule evaluating truthfully will cause the top level constraint to also evaluate as true.
+
+#### Determining if a rule returns true or false
 
 When constructing a query, each rule has an additional operator that determines how its truthiness is evaluated. For illustration, refer back to the example rule mentioned above:
 
 `alters of type 'Person' with attribute 'age' greater than or equal to 18`
 
-When used within a query, we must describe how to interpret the result of this filter. To do this, we describe the evaluation of the result using dedicated query operators:
+When used within a query, we must describe how to interpret the result of this rule in terms of Boolean logic. To do this, we evaluate the result using dedicated query operators:
 
 - `COUNT`
 - `COUNT_NOT`
@@ -60,7 +64,7 @@ When used within a query, we must describe how to interpret the result of this f
 - `COUNT_LESS_THAN_OR_EQUAL`
 - `COUNT_EXACTLY`
 
-Our combined query rule then becomes:
+Using these operators, we can reduce the outcome of the rule to a true or false value. For example
 
 `Count of alters of type 'Person' with attribute 'age' greater than or equal to 18 is greater than 0`
 
