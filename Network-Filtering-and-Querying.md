@@ -4,7 +4,7 @@ Filtering and querying a network are core requirements in Network Canvas and Ser
 
 Querying and filtering are related, but separate operations.
 
-- _Filtering_ a network applies one or more logical constraints to network entities (alters, and edges) and returns the subset of the network that satisfies these constraints. Important to note is that filtering retains the validity of the network model: the returned network will not contain orphaned or particularly disconnected edges, since these are not valid in a phenomenological sense.
+- _Filtering_ a network applies one or more logical constraints to network entities (alters, and edges) and returns the subset of the network that satisfies these constraints. Important to note is that filtering retains the validity of the network model: the returned network will not contain orphaned or partially disconnected edges, since these are not phenomenologically valid.
 
 - _Querying_ similarly applies one or more logical constraints to the network, but adds an additional "top level" constraint. Unlike the filter operation, a query returns true or false depending on if this top level constraint is satisfied. For example, if we wish to skip a stage if no edges of a given type exist in our network, we would construct a rule (see below) to target that edge type, and our top level constraint would test the result (by counting the number of edges), and return true or false.
 
