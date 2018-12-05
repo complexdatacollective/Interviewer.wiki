@@ -48,7 +48,7 @@ For example, if rules are joined by `AND` statements, and all individual rules e
 
 If rules are joined by `OR` statements, any individual rule evaluating truthfully will cause the top level constraint to also evaluate as true.
 
-#### Determining if a rule returns true or false
+#### Determining if a rule within a query returns true or false
 
 When constructing a query, each rule has an additional operator that determines how its truthiness is evaluated. For illustration, refer back to the example rule mentioned above:
 
