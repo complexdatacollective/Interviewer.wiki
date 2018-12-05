@@ -35,7 +35,7 @@ Using the entity type in combination within an operator allows the construction 
  Rules are combined using one of two joining methods: AND and OR.
 
  These methods behave much as you might expect. In the context of a filter operation:
- - `OR` signifies that the result of each rule should be combined together in the returned network. If a node or edge matches any rule criteria, it will be returned.
+ - `OR` signifies that the result of each rule should be combined together in the returned network. If a node or edge matches _any_ individual rule criteria, it will be returned in the overall network.
  - `AND` signifies that nodes and edges in the returned network should satisfy _all_ rule constraints.
 
 ### Querying and "truthiness"
