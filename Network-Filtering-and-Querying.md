@@ -16,7 +16,7 @@ Filter and querying operations are comprised of one or more logical constraints,
 - An `alterRule` operates on alters, and requires a 'type' to be specified. It will remove nodes that do not satisfy the criteria.
 - An `edgeRule` operates on edges, and requires a 'type' to be specified. It will remove nodes not connected to an edge that satisfies the rule criteria. 
 
-Eight operators available for use within these rules: 
+Eight operators are available for use with these rules: 
 - `GREATER_THAN`
 - `LESS_THAN`
 - `GREATER_THAN_OR_EQUAL`
