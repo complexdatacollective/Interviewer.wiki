@@ -10,7 +10,7 @@ Querying and filtering are related, but separate operations.
 
 ### Rules
 
-Filter and querying operations are comprised of one or more logical constraints, called rules. These target each of the basic entity types in our network model: ego, alters, and edges.
+Filter and querying operations are both comprised of one or more logical constraints, called rules. These target each of the basic entity types in our network model: ego, alters, and edges.
 
 - An `egoRule` operates only on the node representing the participant, and is only available during querying operations.  
 - An `alterRule` operates on alters, and requires a 'type' to be specified. It will remove nodes that do not satisfy the criteria.
@@ -28,9 +28,9 @@ Eight operators are available for use with these rules:
 
 Note that some of these operators are for testing an attribute of the entity, whereas others apply to the entity itself. For example, `GREATER_THAN`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `EXACTLY`, and `NOT` can be used to test the value of a node, edge, or ego attribute. In contrast, `EXISTS`, and `NOT_EXISTS` can be used to test for a node or edge type, regardless of other attributes. 
 
-Using the entity type in combination within an operator allows the construction of simple logical tests such as: "alters of type 'Person' with attribute 'age' greater than or equal to 18".
+Using the entity type in combination within an operator allows the construction of simple logical tests such as: "alters of type 'Person' with attribute 'age' greater than or equal to 18". Rules are mapping functions, and as such return a copy of the network.
 
- ### Joining rules
+ ### Joining multiple rules together
 
  Rules are combined using one of two joining methods: AND and OR.
 
@@ -38,23 +38,17 @@ Using the entity type in combination within an operator allows the construction 
  - `OR` signifies that the result of each rule should be combined together in the returned network. If a node or edge matches _any_ individual rule criteria, it will be returned in the overall network.
  - `AND` signifies that nodes and edges in the returned network should satisfy _all_ rule constraints.
 
-### Querying and "truthiness"
+### Querying
 
-As mentioned previously, the querying operation returns a boolean value that represents if the rules applied to the network model satisfy a "top level constraint".
+Rules behave fundamentally differently in the context of a query operation. 
 
-The value of the top level constraint is determined by the "truthiness" of the individual rules themselves, along with the joining method. 
+As mentioned previously, a querying operation returns a boolean value depending on if the rules applied to the network model satisfy a "top level constraint". The value of the top level constraint is determined by the "truthiness" of the individual rules themselves, along with the joining method. 
 
-For example, if rules are joined by `AND` statements, and all individual rules evaluate to `true`, so will the top level constraint. Conversely, if any individual rules evaluate to false, so too will the top level constraint.
-
-If rules are joined by `OR` statements, any individual rule evaluating truthfully will cause the top level constraint to also evaluate as true.
-
-#### Determining if a rule within a query returns true or false
-
-When constructing a query, each rule has an additional operator that determines how its truthiness is evaluated. For illustration, refer back to the example rule mentioned above:
+To accomplish this, each rule, when used in a query, has an _additional_ operator that determines how its truthiness is evaluated. For illustration, refer back to the example rule mentioned above:
 
 `alters of type 'Person' with attribute 'age' greater than or equal to 18`
 
-When used within a query, we must describe how to interpret the result of this rule in terms of Boolean logic. To do this, we evaluate the result using dedicated query operators:
+When used within a filter, this rule will return a subset of a network that satisfies this constraint. When used within a query, we must describe how to interpret the result of this rule in terms of Boolean logic. To do this, we evaluate the result using dedicated query operators:
 
 - `COUNT`
 - `COUNT_NOT`
@@ -68,7 +62,24 @@ Using these operators, we can reduce the outcome of the rule to a true or false 
 
 `Count of alters of type 'Person' with attribute 'age' greater than or equal to 18 is greater than 0`
 
-This rule will return true if any alters in the network match the criteria.
+### The role of joining operators in queries
+
+The joining operators govern how multiple rules are evaluated together to determine the overall boolean value that the query returns. If rules are joined by `AND` statements, and all individual rules evaluate to `true`, so will the top level constraint (for example: `true && true === true`). Conversely, if any individual rules evaluate to false, so too will the top level constraint (`true && false === false`).
+
+If rules are joined by `OR` statements, any individual rule evaluating truthfully will cause the top level constraint to also evaluate as true (`true || false || false === true`).
+
+To provide a worked example of the relationship between rules and the top level constraint (✅ = evaluates to true, ❌ = evaluates to false):
+
+Query 1: ✅
+ Ego with attribute gender = male  ❌
+OR
+(Alter of type person with attribute gender = male) count > 0 ✅
+
+Query 2: ❌
+ Ego with attribute gender = male ❌
+AND
+(Alter of type person with attribute gender = male) count > 0 ✅
+
 
 ### Advanced functionality
 
