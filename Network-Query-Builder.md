@@ -1,29 +1,22 @@
-## Premise
+## Querying and filtering
 
-Our goal is to define a language that can express complex logic-based statements ('queries') to be evaluated against a network. We must be able to generate these queries programmatically. 
+Filtering and querying a network are core requirements in Network Canvas and Server. Network Canvas uses filtering to determine which nodes should be shown in node panels, and uses querying for [skip logic](https://github.com/codaco/Network-Canvas/wiki/Skip-Logic). Server uses querying during the export process to determine which networks to include in an export, and filtering to determine which data within those networks to include (or exclude).
 
-The queries should be able to perform simple tests, such as the presence or absence of node or edge properties. 
+Querying and filtering are related, but separate operations.
 
-They should also be able to perform more complex tests that depend on network traversal. For example "number of nodes at the end of an edge of type X from ego, where property Y is greater than Z is greater than zero". Real world example: "Show this stage if number of ego sex partners with HIV status equals positive is greater than zero". 
+- _Filtering_ a network applies one or more logical constraints to network entities (alters, and edges) and returns the subset of the network that satisfies these constraints. Important to note is that filtering retains the validity of the network model: the returned network will not contain orphaned or particularly disconnected edges, since these are not valid in a phenomenological sense.
 
-We have accomplished these goals by developing a system of sub-queries built on three fundamental units (ego, edge, and alter) and eight operators. These subqueries are chained in an additive fashion to progressively filter the network (using `query.and` or `query.or`). Crucially, the subqueries themselves can be expressed in simple JavaScript object format. Network Canvas and Architect will recognize queries in this format, and automatically know how to evaluate them.
+- _Querying_ similarly applies one or more logical constraints to the network, but adds an additional "top level" constraint. Unlike the filter operation, a query returns true or false depending on if this top level constraint is satisfied. For example, if we wish to skip a stage if no edges of a given type exist in our network, we would construct a rule (see below) to target that edge type, and our top level constraint would test the result (by counting the number of edges), and return true or false.
 
-If more complex logic is required (for example where the evaluation of the subqueries should not be additive), a custom query can be written in vanilla JavaScript, which may use the same building blocks as built in querying.
+### Rules
 
-Implementation: https://github.com/codaco/Architect/blob/master/src/utils/query.js
+Filter and querying operations are comprised of one or more logical constraints, called rules. These target each of the basic entity types in our network model: ego, alters, and edges.
 
-[Skip logic](https://github.com/codaco/Network-Canvas/wiki/Skip-Logic) is an example of a network query.
+- An `egoRule` operates only on the node representing the participant, and is only available during querying operations.  
+- An `alterRule` operates on alters, and requires a 'type' to be specified. It will remove nodes that do not satisfy the criteria.
+- An `edgeRule` operates on edges, and requires a 'type' to be specified. It will remove nodes not connected to an edge that satisfies the rule criteria. 
 
-## Sub-queries
-
-There are three building blocks available for a sub-query: ego, alter, and edge.
-- `query.egoRule` operates only on the node representing the participant  
-- `query.alterRule` operates only on nodes elicited by ego  
-- `query.edgeRule` operates only on edges*  
-
-\* Filtering the results from edge subqueries will also filter nodes. That is, no isolates will be created by an edge query - if a node will become an isolate after an edge sub-query, it will not be returned.
-
-Eight operators available for each building block: 
+Eight operators available for use within these rules: 
 - `GREATER_THAN`
 - `LESS_THAN`
 - `GREATER_THAN_OR_EQUAL`
@@ -33,26 +26,46 @@ Eight operators available for each building block:
 - `EXISTS`
 - `NOT_EXISTS`
 
-Thus, a query could be constructed like so: 
+Note that some of these operators are for testing an attribute of the entity, whereas others apply to the entity itself. For example, `GREATER_THAN`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `EXACTLY`, and `NOT` can be used to test the value of a node, edge, or ego attribute. In contrast, `EXISTS`, and `NOT_EXISTS` can be used to test for a node or edge type, regardless of other attributes. 
 
-``` JavaScript
-const _ = require('lodash');
-const query = require('./query.js');
-const network = require('./network.json');
+Using the entity type in combination within an operator allows the construction of simple logical tests such as: "alters of type 'Person' with attribute 'age' greater than or equal to 18".
 
-const method = `
-return query.and([
-  query.edgeRule({ type: 'friend' }),
-  query.alterRule({ type: 'person', attribute: 'age', operator: 'GREATER_THAN', value: 29 }),
-]);
-`;
+ ### Joining rules
 
-const functionize = (method) => {
-  return new Function('query', `${method}`)(query);
-}
+ Rules are combined using one of two joining methods: AND and OR.
 
-const filter = functionize(method);
-const result = filter(network);
+ These methods behave much as you might expect. In the context of a filter operation:
+ - `OR` signifies that the result of each rule should be combined together in the returned network. If a node or edge matches any rule criteria, it will be returned.
+ - `AND` signifies that nodes and edges in the returned network should satisfy _all_ rule constraints.
 
-console.log(result);
-```
+### Querying and "truthiness"
+
+As mentioned, querying returns a boolean value representing if a filtered network satisfies a "top level constraint".
+
+The value of the top level constraint is determined by the "truthiness" of the individual rules themselves. If rules are joined by `AND` statements, and all individual rules evaluate to `true`, so will the top level constraint. Conversely, if any individual rules evaluate to false, so too will the top level constraint.
+
+If rules are joined by `OR` statements, any individual rule evaluating truthfully will cause the top level constraint to also evaluate as true.
+
+When constructing a query, each rule has an additional operator that determines how its truthiness is evaluated. For illustration, refer back to the example rule mentioned above:
+
+`alters of type 'Person' with attribute 'age' greater than or equal to 18`
+
+When used within a query, we must describe how to interpret the result of this filter. To do this, we describe the evaluation of the result using dedicated query operators:
+
+- `COUNT`
+- `COUNT_NOT`
+- `COUNT_GREATER_THAN`
+- `COUNT_GREATER_THAN_OR_EQUAL`
+- `COUNT_LESS_THAN`
+- `COUNT_LESS_THAN_OR_EQUAL`
+- `COUNT_EXACTLY`
+
+Our combined query rule then becomes:
+
+`Count of alters of type 'Person' with attribute 'age' greater than or equal to 18 is greater than 0`
+
+This rule will return true if any alters in the network match the criteria.
+
+### Advanced functionality
+
+If more complex logic is required, such as injecting an ego attribute into a subsequent alter or edge rule, or performing a "network traversal", a custom query can be written in vanilla JavaScript.
