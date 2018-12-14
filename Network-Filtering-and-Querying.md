@@ -56,7 +56,6 @@ When used within a filter, this rule will return a subset of a network that sati
 - `COUNT_GREATER_THAN_OR_EQUAL`
 - `COUNT_LESS_THAN`
 - `COUNT_LESS_THAN_OR_EQUAL`
-- `COUNT_EXACTLY`
 
 Using these operators, we can reduce the outcome of the rule to a true or false value. For example:
 
