@@ -84,6 +84,7 @@ Example:
 
 ```json5
 {
+  "showExistingNodes": true,
   "prompts": [
     {
       "id": "7cl1",
@@ -133,9 +134,15 @@ Example:
 
 ## Interface-Specific API
 
-This interface builds on the [Name Generator Interface API](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#interface-specific-api). That interface describes the [prompts property](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#prompts).
+This interface builds on the [Name Generator Interface API](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#interface-specific-api).
 
-In addition to all prompt properties specified in the name generator API, this interface defines the following parameters **within a prompt**:
+In addition to the stage properties specified in the name generator API, this interface defines the following parameters **within a stage**:
+
+| Property  | Possible Values  | Purpose 
+:-----------|:-----------------|:-------|
+| `showExistingNodes` <br/><sub>*Optional*</sub> | `true` or `false` | If set to `true`, each prompt will display cards for nodes selected from other prompts in this stage. Otherwise, already-selected cards will not appear on a prompt. | 
+
+In addition to all [prompt properties specified in the name generator API](https://github.com/codaco/Network-Canvas/wiki/Name-Generator#prompts), this interface defines the following parameters **within a prompt**:
 
 
 | Property  | Possible Values  | Purpose 
