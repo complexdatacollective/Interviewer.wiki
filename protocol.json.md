@@ -70,6 +70,7 @@ variableRegistry.node[NODE_TYPE_ID].variables[VARIABLE_ID] = {
   label: '',
   description: '',
   validation: {},
+  options: []
 }
 ```
 
@@ -79,9 +80,10 @@ An object describing a variable for a node type.
 - "type": A valid variable type. Valid variable types can be found [[here|Variable Types]].
 - "label": A human-readable, short label for this variable
 - "description": A human-readable description for this variable
-- "validation:: Validation rules (see below)
+- "validation": Validation rules (see below)
+- "options": Answer options for categorical & ordinal variable types (see below)
 
-### Validations
+#### Validations
 
 ```javascript
 validation: {
@@ -97,6 +99,29 @@ validation: {
 ```
 
 An object with zero or more properties having boolean or numeric values (see example) that describe the validations that should be applied during creation and editing.
+
+#### options
+
+A variable whose type is `ordinal` or `categorical` must define the available options for the variable in an `options` array.
+
+Each option must define a string or numeric value. This may be done as part of an options object, which may also include a `label` that can be displayed to users. The following examples are all valid.
+
+```javascript
+options: [ { label: '', value: '' } /*, ... */ ]
+```
+
+```javascript
+options: [ { value: '' } /*, ... */ ]
+```
+
+```javascript
+options: [ '' /*, ... */ ]
+```
+
+```javascript
+options: [ 0 /*, ... */ ]
+```
+
 
 ### Edge type definitions
 
