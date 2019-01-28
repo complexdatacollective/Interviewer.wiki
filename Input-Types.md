@@ -7,7 +7,6 @@ The following input types may be used as the value for a [[form field component|
 - `Toggle`
 - `ToggleButtonGroup`
 - `RadioGroup`
-- `hidden`
 - `NumberCounter` (not implemented)
 - `NumberWheel` (not implemented)
 - `Date` (not implemented)
