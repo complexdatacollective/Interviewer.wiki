@@ -53,7 +53,6 @@ In addition to all properties specified in the general interface API, this inter
       },
       "behaviours": {
         "freeDraw": true,
-        "featureNode": true,
         "allowRepositioning": true
       }
     },
