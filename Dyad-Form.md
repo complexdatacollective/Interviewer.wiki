@@ -15,7 +15,7 @@ In addition to all properties specified in the general interface API, this inter
 
 | Property  | Possible Values  | Purpose 
 :-----------|:-----------------|:-------|
-| `form` <br/><sub>*Required*</sub> | A string matching a key in the protocol's [forms](https://github.com/codaco/Network-Canvas/wiki/protocol.json#forms) object.<br/><br/> The form specifies node type.| This parameter tells Network Canvas which form should be shown for each applicable node in the network. |
+| `form` <br/><sub>*Required*</sub> | A string matching a key in the protocol's [forms](https://github.com/codaco/Network-Canvas/wiki/protocol.json#forms) object.<br/><br/> The form specifies edge type.| This parameter tells Network Canvas which form should be shown for each applicable edge in the network. |
 | `introductionPanel` <br/><sub>*Required*</sub> | Object specifying the introductory information before the form is shown.| Used to provide instruction for the upcoming forms.  |
 | `introductionPanel.title` <br/><sub>*Required*</sub> | A string of text | This string is displayed as large text at the top of the interface content.  |
 | `introductionPanel.text` <br/><sub>*Required*</sub> | A string of text | This string contains the main body of text and can include markdown.  |
