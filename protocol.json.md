@@ -33,10 +33,11 @@ Source of the canonical name of the protocol, irrespective of filename. This nam
 variableRegistry = {
   node: {},
   edge: {},
+  ego: {},
 };
 ```
 
-An object containing details of the fundamental node and edge types that are operated on within this interview, and any associated properties that these entities may have.
+An object containing details of the fundamental node, edge, and ego types that are operated on within this interview, and any associated properties that these entities may have.
 
 ### Node type definitions
 
@@ -132,6 +133,17 @@ variableRegistry.edge[EDGE_TYPE_ID] = {
   name: '',
   label: '',
 }
+```
+
+### Ego definitions
+
+Ego types are defined in a format similar to [[Node types|protocol.json#node-type-definitions]]; however, `type` is not used, and node-specific properties such as "displayVariable" and "color" are not used.
+
+``` JavaScript
+variableRegistry.ego = {
+  label: '',
+  variables: {},
+};
 ```
 
 ## Stages
@@ -233,8 +245,8 @@ forms[FORM_NAME] = {
 By default, an interface will look for a form with the same name as the object type.
 
 - "title": **Required**.
-- "entity": **Required**. Only 'node' is supported for now.
-- "type": **Required**. The type [of entity] to create. A string ID matching a key in the [variable registry](https://github.com/codaco/Network-Canvas/wiki/protocol.json#variable-registry).
+- "entity": **Required**. Entity 'node', 'edge', and 'ego' are supported.
+- "type": **Optional**. The type [of entity] to create. Required for 'node' and 'edge' entities, but not for 'ego'. A string ID matching a key in the [variable registry](https://github.com/codaco/Network-Canvas/wiki/protocol.json#variable-registry).
 - "fields": **Required**. An array of field definitions. See below.
 - "optionToAddAnother": A boolean value; will present an option to the user to "create another" when submitting a form.
 
