@@ -1,6 +1,26 @@
-Nodes are labeled with a variable according to a `displayVariable` property defined in the [variable registry](https://github.com/codaco/Network-Canvas/wiki/protocol.json#variable-registry). If `displayVariable` is not defined, then the first variable of type `text` for that node type will be used.
+# Node label logic
 
-For this to work with external data, your data must include a `type` property that associates a node with a given node type in the registry.
+Network Canvas calculates the label to be used when rendering a node using the the following logic:
+
+  0. use worker (see below)
+  1. In the codebook for the stage's subject, look for the displayLabel property and try to retrieve this value as a key in the node's attributes. 
+  2. In the codebook for the stage's subject, look for a variable with a name property of "name", and try to retrieve this value by key in the node's attributes
+
+--- specifically for nodes created from external data that have no corresponding variables in codebook for the above ---
+
+  3. look for a property on the node with a key of ‘displayLabel’, and try to retrieve this value as a key in the node's attributes.
+  4. look for a property on the node with a key of ‘name’, and try to retrieve this value as a key in the node's attributes.
+
+--- fallbacks ---
+
+  5. show the id
+
+## External data
+To control the labeling of nodes created from external data sources, the following options are available, and will be applied in this order:
+
+1. Have an attribute in your data file whose name corresponds to either a variable UUID, or a variable name in the codebook for the node type of the stage where nodes are created using this data file. Have the codebook variable set as the displayLabel for this node type, or target a variable called "name".
+2. Create an attribute for your nodes called "displayLabel", and set it to the value of any other attribute.
+3. Create an attribute for your nodes called "name".
 
 ## Custom Node Labeling (Advanced)
 
