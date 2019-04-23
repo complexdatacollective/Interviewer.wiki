@@ -13,7 +13,7 @@ _Specifically for nodes created from external data that have no corresponding va
 
 _Fallback option_
 
-  5. show the node UUID
+  5. show the text "No Label"
 
 ## External data
 To control the labeling of nodes created from external data sources, the following options are available, and will be applied in this order:
