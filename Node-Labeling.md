@@ -17,9 +17,7 @@ _Fallback option_
 ## External data
 To control the labeling of nodes created from external data sources, the following options are available, and will be applied in this order:
 
-1. Have an attribute in your data file whose name corresponds to either a variable UUID, or a variable name in the codebook for the node type of the stage where nodes are created using this data file. Have the codebook variable set as the displayLabel for this node type, or target a variable called "name".
-2. Create an attribute for your nodes called "displayLabel", and set it to the value of any other attribute.
-3. Create an attribute for your nodes called "name".
+1. Create an attribute for your nodes called "name".
 
 ## Custom Node Labeling (Advanced)
 
