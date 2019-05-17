@@ -3,17 +3,16 @@
 Network Canvas calculates the label to be used when rendering a node using the the following logic:
 
   0. use worker (see below)
-  1. In the codebook for the stage's subject, look for the displayVariable property and try to retrieve this value as a key in the node's attributes. 
-  2. In the codebook for the stage's subject, look for a variable with a name property of "name", and try to retrieve this value by key in the node's attributes
+  1. In the codebook for the stage's subject, look for a variable with a name property of "name", and try to retrieve this value by key in the node's attributes
 
 _Specifically for nodes created from external data that have no corresponding variables in codebook for the above_
 
-  3. look for a property on the node with a key of ‘displayVariable’, and try to retrieve this value as a key in the node's attributes.
-  4. look for a property on the node with a key of ‘name’, and try to retrieve this value as a key in the node's attributes.
+  2. Look for a property on the node with a key of ‘name’, and try to retrieve this value as a key in the node's attributes.
 
 _Fallback option_
 
-  5. show the text "No Label"
+  3. Iterate the node's attributes, and return the first one with a non-false string value.
+  4. show the text "No Label"
 
 ## External data
 To control the labeling of nodes created from external data sources, the following options are available, and will be applied in this order:
