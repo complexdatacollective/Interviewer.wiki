@@ -5,8 +5,6 @@ Skip logic provides interfaces an API to use a [Network Query](https://github.co
 | Property  | Possible Values  | Purpose  |
 |---|---|---|
 | `action` <br/><sub>*Required*</sub>  | 'SHOW' or 'SKIP'  | This string dictates whether an interface should be skipped or shown if the query against the network matches.  |
-| `operator` <br/><sub>*Required*</sub>  | 'ANY', 'NONE', 'EXACTLY', 'NOT', 'GREATER_THAN', 'GREATER_THAN_OR_EQUAL', 'LESS_THAN', 'LESS_THAN_OR_EQUAL'  | This string is evaulated on the number of nodes returned from the filter.  |
-| `value` <br/> **Default:** `undefined`  | A positive integer  | This number is used in conjunction with the operator to consider the number of nodes returned from the filter. It is required for any operator except 'ANY' or 'NONE'.  |
 | `filter` <br/><sub>*Required*</sub>  | An object describing the query, or **(DISABLED UNTIL SAFE)** A string that can be functionized to create a query.  | This filter is used to construct the query against the network.  |
 | `filter.join` <br/><sub>*Optional*</sub><br/> **Default:** `'AND'`  | 'OR' or 'AND'  | This describes how to combine the rules in the filter. It defaults to 'AND'.  |
 | `filter.rules` <br/><sub>*Optional*</sub><br/> **Default:** `[]`  | An array of objects, which are subquery rules.  | These rules are evaluated against the network.  |
@@ -22,8 +20,6 @@ Skip logic provides interfaces an API to use a [Network Query](https://github.co
 ```
       "skipLogic": {
         "action": "SHOW",
-        "operator": "EXACTLY",
-        "value": "3",
         "filter": {
           "join": "OR",
           "rules": [
