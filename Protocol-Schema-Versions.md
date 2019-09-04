@@ -2,8 +2,7 @@
 
 - **1.0.0**: Legacy version for Network Canvas Alpha, and Beta up to NC 4.0.5, Architect 4.1.0.
 - **1**: Initial schema version. Clone of 1.0.0.
-- **2**: Includes INCLUDES/EXCLUDES logical operators to allow for categorical/ordinal variable use in skip logic. Backwards compatible with 1.
-- **3**: Supports a stage level `filter` property to allow filtering nodes shown on a stage. Backwards compatible with 2.
+- **2**: Includes INCLUDES/EXCLUDES logical operators to allow for categorical/ordinal variable use in skip logic. Supports a stage level `filter` property to allow filtering nodes shown on a stage. Backwards compatible with 1.
 
 
 ## Incrementing Schema Version
