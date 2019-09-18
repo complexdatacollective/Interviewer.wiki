@@ -11,8 +11,7 @@ _Specifically for nodes created from external data that have no corresponding va
 
 _Fallback option_
 
-  3. Iterate the node's attributes, and return the first one with a non-false string value.
-  4. show the text "No Label"
+  3. Show the text "No 'name' variable!"
 
 ## External data
 To control the labeling of nodes created from external data sources, the following options are available, and will be applied in this order:
