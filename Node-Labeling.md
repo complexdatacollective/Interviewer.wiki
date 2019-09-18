@@ -55,4 +55,4 @@ In addition to attributes specified from a protocol, each node will contain a un
 
 The `nodeLabelWorker` function will be executed asynchronously in a [Web Worker](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers) environment. It will be further restricted by the Content Security Policy of the app; you should not rely on network access within the labeling function.
 
-For a more complete example, see [the nodeLabelWorker in the development protocol](https://github.com/codaco/Network-Canvas/blob/master/public/protocols/development.netcanvas/nodeLabelWorker.js).
+For a more complete example, see [the nodeLabelWorker in the development protocol](https://github.com/codaco/development-protocol/blob/master/nodeLabelWorker.js).
